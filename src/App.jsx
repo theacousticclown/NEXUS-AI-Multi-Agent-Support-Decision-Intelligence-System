@@ -45,7 +45,10 @@ export default function App() {
   const [active, setActive] = useState('Overview');
   const [query, setQuery] = useState('');
   const [message, setMessage] = useState('');
-  const [sent, setSent] = useState(false);\n  const [apiResult, setApiResult] = useState(null);\n  const [apiError, setApiError] = useState('');\n  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [apiResult, setApiResult] = useState(null);
+  const [apiError, setApiError] = useState('');
+  const [sending, setSending] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const filtered = useMemo(() => cases.filter(c => (c.title + c.customer + c.id).toLowerCase().includes(query.toLowerCase())), [query]);
   const nav = [{ label: 'Overview', icon: LayoutDashboard }, { label: 'Agent network', icon: Network }, { label: 'Conversations', icon: MessageSquare }, { label: 'Knowledge base', icon: FileSearch }, { label: 'Analytics', icon: Gauge }];

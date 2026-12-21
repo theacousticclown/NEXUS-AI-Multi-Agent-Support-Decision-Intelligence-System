@@ -1,26 +1,25 @@
 # NEXUS-AI — Multi-Agent Support & Decision Intelligence
 
-A futuristic multi-agent customer-support workspace with a 3D-inspired command centre, live agent activity, case triage, and a FastAPI backend starter.
+A futuristic multi-agent customer-support workspace with a React/Three.js frontend, Streamlit prototype dashboard, and FastAPI backend scaffold.
 
-## Experience
-- Dark glassmorphism interface with electric cyan, violet, and magenta accents
-- Animated neural-core visualization and connected specialist agents
-- Case queue, orchestration timeline, confidence indicators, and usage metrics
-- Responsive layout with reduced-motion support
+## Deploy on Streamlit Community Cloud
+Set **Main file path** to `streamlit_app.py`.
 
-## Stack
-- Frontend: React, Vite, Three.js via React Three Fiber, Drei, Framer Motion, Lucide
-- Backend starter: FastAPI, Pydantic, Uvicorn
-- Agent orchestration integration point: LangGraph (add provider credentials before enabling live model calls)
+**Do not use `backend/main.py` as the Streamlit entry point.** That file defines a FastAPI app, not a Streamlit script. The 404 health-check in the deployment log is consistent with the wrong entry point being selected.
 
-## Run locally
-### Frontend
+## Run Streamlit locally
+```bash
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+## Run the React + 3D frontend locally
 ```bash
 npm install
 npm run dev
 ```
 
-### Backend
+## Run the FastAPI backend locally
 ```bash
 cd backend
 python -m venv .venv
@@ -30,7 +29,11 @@ pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
 ```
 
-Set `VITE_API_URL=http://localhost:8000` in a root `.env` file if you want the UI to use the API health endpoint.
+## Stack
+- Frontend: React, Vite, Three.js via React Three Fiber, Drei, Framer Motion, Lucide
+- Streamlit prototype: Streamlit, Pandas, custom CSS
+- Backend: FastAPI, Pydantic, Uvicorn
+- Planned orchestration: LangGraph; live model calls require server-side provider credentials
 
 ## Important
-The initial commit provides a polished frontend prototype and a safe API scaffold. Live LLM agents, authentication, persistent memory, and production monitoring still need provider credentials and implementation. Do not expose API keys in the browser.
+Dashboard metrics and cases are illustrative prototype data. Live multi-agent orchestration, authentication, persistent memory, and production monitoring are not implemented yet. Never commit provider API keys.
